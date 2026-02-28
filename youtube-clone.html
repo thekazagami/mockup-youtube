@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YouTube Clone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <link rel="stylesheet" href="youtube-clone.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <button class="menu-btn"><span class="material-icons">menu</span></button>
+    <a class="logo" href="#">
+      <svg viewBox="0 0 90 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="20" rx="6" fill="#FF0000"/>
+        <polygon points="11,6 21,10 11,14" fill="white"/>
+      </svg>
+      <span>You<em>Tube</em></span>
+    </a>
+  </div>
+
+  <div class="header-center">
+    <form class="search-form" onsubmit="return false">
+      <input class="search-input" type="text" placeholder="Cari"/>
+      <button class="search-btn"><span class="material-icons">search</span></button>
+    </form>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-btn"><span class="material-icons">videocam</span></button>
+    <button class="icon-btn"><span class="material-icons">notifications</span></button>
+    <div class="avatar">U</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <a class="nav-item active" href="#"><span class="material-icons">home</span> Beranda</a>
+    <a class="nav-item" href="#"><span class="material-icons">explore</span> Jelajahi</a>
+    <a class="nav-item" href="#"><span class="material-icons">subscriptions</span> Langganan</a>
+    <a class="nav-item" href="#"><span class="material-icons">video_library</span> Perpustakaan</a>
+    <a class="nav-item" href="#"><span class="material-icons">history</span> Riwayat</a>
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-title">Jelajahi</div>
+    <a class="nav-item" href="#"><span class="material-icons">local_fire_department</span> Tren</a>
+    <a class="nav-item" href="#"><span class="material-icons">music_note</span> Musik</a>
+    <a class="nav-item" href="#"><span class="material-icons">sports_esports</span> Game</a>
+    <a class="nav-item" href="#"><span class="material-icons">newspaper</span> Berita</a>
+    <a class="nav-item" href="#"><span class="material-icons">sports</span> Olahraga</a>
+    <hr class="sidebar-divider"/>
+    <a class="nav-item" href="#"><span class="material-icons">settings</span> Setelan</a>
+    <a class="nav-item" href="#"><span class="material-icons">help_outline</span> Bantuan</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="chips">
+      <button class="chip active">Semua</button>
+      <button class="chip">Game</button>
+      <button class="chip">Musik</button>
+      <button class="chip">Teknologi</button>
+      <button class="chip">Berita</button>
+      <button class="chip">Olahraga</button>
+      <button class="chip">Masak</button>
+      <button class="chip">Tutorial</button>
+      <button class="chip">Travel</button>
+      <button class="chip">Film</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<script>
+  const videos = [
+    { title: "10 Fitur Tersembunyi Android yang Wajib Kamu Tahu!", channel: "TechID", channelImg: "https://i.pravatar.cc/36?img=1", views: "1,2 Jt", time: "3 hari lalu", duration: "12:34", thumb: "https://picsum.photos/seed/v1/640/360" },
+    { title: "Cara Membuat Rendang Padang Asli yang Empuk dan Lezat", channel: "Dapur Nusantara", channelImg: "https://i.pravatar.cc/36?img=2", views: "845 Rb", time: "1 minggu lalu", duration: "18:22", thumb: "https://picsum.photos/seed/v2/640/360" },
+    { title: "Review iPhone 16 Pro Max — Worth It? 🔥", channel: "Gadget Mania", channelImg: "https://i.pravatar.cc/36?img=3", views: "2,5 Jt", time: "5 hari lalu", duration: "21:07", thumb: "https://picsum.photos/seed/v3/640/360" },
+    { title: "Destinasi Wisata Tersembunyi di Bali yang Belum Banyak Diketahui", channel: "Jelajah Indonesia", channelImg: "https://i.pravatar.cc/36?img=4", views: "432 Rb", time: "2 minggu lalu", duration: "15:45", thumb: "https://picsum.photos/seed/v4/640/360" },
+    { title: "Highlight Pertandingan: Persib vs Persija | Liga 1 2025", channel: "Bola TV", channelImg: "https://i.pravatar.cc/36?img=5", views: "3,1 Jt", time: "1 hari lalu", duration: "8:53", thumb: "https://picsum.photos/seed/v5/640/360" },
+    { title: "Belajar Python untuk Pemula — Full Course 2025", channel: "Code Bareng", channelImg: "https://i.pravatar.cc/36?img=6", views: "980 Rb", time: "1 bulan lalu", duration: "4:22:10", thumb: "https://picsum.photos/seed/v6/640/360" },
+    { title: "GRWM Kondangan — Makeup Natural Elegan untuk Pesta", channel: "Cantik Alami", channelImg: "https://i.pravatar.cc/36?img=7", views: "215 Rb", time: "4 hari lalu", duration: "23:15", thumb: "https://picsum.photos/seed/v7/640/360" },
+    { title: "Anime Terbaik 2025 yang Wajib Kamu Tonton!", channel: "Otaku Zone", channelImg: "https://i.pravatar.cc/36?img=8", views: "1,8 Jt", time: "6 hari lalu", duration: "11:02", thumb: "https://picsum.photos/seed/v8/640/360" },
+    { title: "5 Startup Indonesia yang Sukses Go Global", channel: "Bisnis Insight", channelImg: "https://i.pravatar.cc/36?img=9", views: "673 Rb", time: "2 minggu lalu", duration: "19:38", thumb: "https://picsum.photos/seed/v9/640/360" },
+    { title: "Vlog Sehari di Tokyo Bareng Keluarga 🇯🇵", channel: "Keluarga Seru", channelImg: "https://i.pravatar.cc/36?img=10", views: "504 Rb", time: "3 minggu lalu", duration: "28:47", thumb: "https://picsum.photos/seed/v10/640/360" },
+    { title: "Tutorial Adobe Premiere Pro untuk Pemula — Edit Video Pro", channel: "Edit Bareng", channelImg: "https://i.pravatar.cc/36?img=11", views: "1,1 Jt", time: "1 bulan lalu", duration: "35:20", thumb: "https://picsum.photos/seed/v11/640/360" },
+    { title: "Kesehatan Mental di Era Digital — Podcast dengan Psikolog", channel: "Sehat Jiwa", channelImg: "https://i.pravatar.cc/36?img=12", views: "278 Rb", time: "5 hari lalu", duration: "58:12", thumb: "https://picsum.photos/seed/v12/640/360" },
+  ];
+
+  const grid = document.getElementById('grid');
+  videos.forEach(v => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="thumb">
+          <img src="${v.thumb}" alt="${v.title}" loading="lazy"/>
+          <span class="duration">${v.duration}</span>
+        </div>
+        <div class="card-info">
+          <div class="channel-avatar"><img src="${v.channelImg}" alt="${v.channel}"/></div>
+          <div class="card-text">
+            <div class="card-title">${v.title}</div>
+            <div class="card-meta">
+              <span>${v.channel}</span>
+              <span>${v.views} ditonton</span>
+              <span>${v.time}</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  document.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
